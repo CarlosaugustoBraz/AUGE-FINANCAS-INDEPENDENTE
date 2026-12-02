@@ -1,0 +1,28 @@
+AUGE FINANÇAS — pacote independente
+
+Preparado:
+- Aplicação original preservada como base.
+- Firebase Authentication por e-mail/senha.
+- Firestore com dados separados por UID.
+- Sincronização em tempo real e cache local.
+- Backup manual na nuvem com cópia JSON local.
+- Backup automático após alterações.
+- Restauração do backup mais recente da nuvem.
+- Regras de segurança em firestore.rules.
+
+Projeto Firebase: auge-financas-independente
+App web: AUGE FINANÇAS WEB
+
+Plano e custos:
+- Não usa Firebase Storage.
+- O Firestore tem quotas e limites no plano Spark; uso acima das quotas pode exigir upgrade.
+- Backups são divididos em documentos menores, mas ainda consomem armazenamento e leituras/gravações do Firestore.
+
+Publicação:
+1. Hospede a pasta AUGE_FINANCAS em HTTPS num projeto novo do Vercel ou outro host estático.
+2. Em Authentication > Configurações > Domínios autorizados, adicione o domínio publicado.
+3. Mantenha E-mail/senha ativado.
+4. Crie a primeira conta no formulário da aplicação.
+
+Importante:
+Este pacote foi preparado, mas não foi publicado no GitHub/Vercel nem testado contra o projeto Firebase real nesta sessão. É necessário validar cadastro, gravação, sincronização entre dispositivos e restauração antes de inserir dados financeiros reais.

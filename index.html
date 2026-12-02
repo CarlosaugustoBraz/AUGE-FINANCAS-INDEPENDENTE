@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152f">
+<title>AUGE FINANÇAS | AUGESETE & CIA</title>
+<style>
+:root{--navy:#06142d;--navy2:#0b2450;--blue:#087cff;--cyan:#00d9ff;--ink:#eaf4ff;--muted:#9fb5d2;--line:#24456f;--panel:#0b1d3b;--panel2:#10284c;--good:#2de39a;--warn:#ffd166;--bad:#ff6b79}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#14386a 0,#07152f 46%,#040c1c 100%);color:var(--ink);font:14px/1.45 "Segoe UI",Arial,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:10px 18px;border-bottom:1px solid #00bfff;background:linear-gradient(110deg,#041027f5,#09234bf5);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);box-shadow:0 5px 28px #008cff35}
+header img{width:58px;height:58px;object-fit:contain;border-radius:50%;filter:drop-shadow(0 0 10px #00cfff99)}header h1{font-size:21px;margin:0;letter-spacing:1px;text-shadow:0 0 12px #00aaff88}header small{color:var(--cyan);letter-spacing:2px}.top-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:1px solid #16caff;background:linear-gradient(135deg,#0c5cba,#07346f);color:white;padding:9px 13px;border-radius:9px;cursor:pointer;font-weight:650;box-shadow:0 0 9px #00aaff66,0 0 20px #008cff35,inset 0 0 8px #5adfff20}button:hover,.btn:hover{filter:brightness(1.18)}button.secondary{background:#10284c;border-color:#365a85}button.danger{background:#672b3a;border-color:#b64b60}
+.layout{display:block;min-height:calc(100vh - 130px)}nav{display:flex;align-items:center;gap:7px;padding:9px 14px;background:linear-gradient(90deg,#06142df5,#0b2850f5);border-bottom:1px solid #00bfff;position:sticky;top:78px;z-index:9;overflow-x:auto;white-space:nowrap;box-shadow:0 7px 24px #008cff25}
+nav button{width:auto;flex:0 0 auto;text-align:center;margin:0;background:#0a1e3c;border:1px solid #1675b9;box-shadow:0 0 7px #00aaff44;color:#c7d9f0;padding:9px 13px}
+nav button.active,nav button:hover{background:linear-gradient(135deg,#087cff,#064c91);border-color:#00e1ff;color:#fff;box-shadow:0 0 10px #00d9ffbb,0 0 22px #008cff88,inset 0 0 10px #8cecff55}
+main{padding:22px;max-width:1500px;width:100%;margin:auto}.page{display:none}.page.active{display:block}.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}.heading h2{margin:0;font-size:24px}.sub{color:var(--muted);margin-top:3px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:12px;margin-bottom:18px}.card,.panel{background:linear-gradient(145deg,#10284c,#091a35);border:1px solid #00aaff;border-radius:14px;padding:16px;box-shadow:0 0 5px #00d9ffcc,0 0 14px #008cff99,0 0 28px #006eff55,0 8px 26px #0006,inset 0 0 22px #087cff22;position:relative}.metric{font-size:23px;font-weight:750;margin-top:7px}.metric-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.8px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel h3{margin:0 0 12px;font-size:16px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{max-width:210px}
+input,select,textarea{width:100%;background:#06152d;color:#eff7ff;border:1px solid #168dcc;border-radius:8px;padding:9px 10px;outline:none;box-shadow:0 0 6px #007bff44}input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00d9ff22}label{display:block;color:#bdd0e7;font-size:12px;margin-bottom:5px}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px;margin:12px 0}.field.wide{grid-column:span 2}.field.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:680px}th,td{padding:9px 8px;border-bottom:1px solid #1b3b61;text-align:left;vertical-align:middle}th{color:#9edbff;background:#0c2445;position:sticky;top:0}td.num{text-align:right;font-variant-numeric:tabular-nums}.tablewrap{overflow:auto;border:1px solid #00aaff;border-radius:10px;max-height:55vh;box-shadow:0 0 8px #00bfff88,0 0 18px #007bff55}.empty{padding:24px;text-align:center;color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#12365e;color:#9fe7ff;font-size:11px}.muted{color:var(--muted)}.positive{color:var(--good)}.negative{color:var(--bad)}.note{border-left:3px solid var(--cyan);padding:9px 12px;background:#092344;color:#c8e2fb;border-radius:0 8px 8px 0;margin:12px 0}
+.actions{display:flex;gap:6px}.actions button{padding:5px 8px;font-size:11px}.monthgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.monthgrid button{padding:8px}.monthgrid button.sel{background:linear-gradient(135deg,#007fff,#00a9d7)}
+footer{padding:14px 20px;text-align:center;color:#7894b7;font-size:11px;border-top:1px solid #19395f}
+@media(max-width:900px){.layout{display:block}nav{display:flex;overflow:auto;border-right:0;border-bottom:1px solid #00bfff;padding:8px;top:78px}nav button{min-width:max-content;width:auto}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,1fr)}main{padding:14px}}
+@media(max-width:520px){nav{top:64px;padding:7px;gap:5px}nav button{padding:8px 10px;font-size:11px}header{padding:9px}header img{width:46px;height:46px}header h1{font-size:16px}.top-actions button{padding:7px;font-size:11px}.cards{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.field.wide{grid-column:auto}.monthgrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<style>
+#authGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at top,#14386a 0,#07152f 55%,#040c1c 100%)}
+#authCard{width:min(440px,100%);padding:28px;border:1px solid #00d9ff;border-radius:18px;background:linear-gradient(145deg,#10284c,#091a35);box-shadow:0 0 24px #008cff88}
+#authCard h2{margin:0 0 8px;color:#fff}#authCard p{color:#a9c4e4}
+#authCard input{margin:6px 0 12px}
+.password-wrap{position:relative;display:flex;align-items:center;width:100%}
+.password-wrap input{width:100%;padding-right:54px}
+.password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:40px;height:36px;padding:0;margin:0;border-radius:8px;background:#10284c;border:1px solid #168dcc;color:#bdefff;font-size:19px;box-shadow:0 0 8px #00aaff44}
+.password-toggle:hover{border-color:#00d9ff;color:#fff}
+#authMessage{min-height:22px;color:#ffd166;font-size:13px}
+#accountBar{color:#a9dfff;font-size:12px;margin-left:8px}
+</style>
+</head>
+<body>
+<div id="authGate">
+ <div id="authCard">
+  <h2>AUGE FINANÇAS</h2>
+  <p>Acesso seguro à sua conta. Seus dados ficam separados dos demais usuários.</p>
+  <label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="username" placeholder="seu@email.com">
+  <label for="authPassword">Senha</label>
+  <div class="password-wrap">
+   <input id="authPassword" type="password" autocomplete="current-password" placeholder="Sua senha">
+   <button type="button" id="togglePassword" class="password-toggle" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha">◉</button>
+  </div>
+  <div class="toolbar">
+   <button id="authLogin">Entrar</button><button class="secondary" id="authRegister">Criar conta</button>
+  </div>
+  <button class="secondary" id="authReset" style="width:100%">Recuperar senha</button>
+  <div id="authMessage"></div>
+ </div>
+</div>
+<header>
+<img src="assets/logo-auge-financas.png" alt="AUGE FINANÇAS" onerror="this.style.display='none'">
+<div><h1>AUGE FINANÇAS</h1><small>AUGESETE & CIA · GESTÃO FINANCEIRA</small></div>
+<div class="top-actions">
+<span id="accountBar"></span><button class="secondary" id="cloudRestoreBtn">Restaurar nuvem</button><button class="secondary" id="logoutBtn">Sair</button><button class="secondary" id="backupBtn">Backup</button><button class="secondary" id="restoreBtn">Restaurar</button><button id="exportBtn">Exportar CSV</button>
+<input type="file" id="restoreFile" accept=".json,application/json" hidden>
+</div></header>
+<div class="layout">
+<nav id="nav">
+<button class="active" data-page="dashboard">▦ Visão geral</button>
+<button data-page="suppliers">Fornecedores</button><button data-page="clients">Clientes</button><button data-page="products">Produtos</button>
+<button data-page="purchases">Compras</button><button data-page="sales">Vendas</button><button data-page="invoices">Faturas / Assinatura</button><button data-page="paymentReceipts">Pagamentos / Recibos</button><button data-page="payables">Contas a pagar</button><button data-page="receivables">Contas a receber</button><button data-page="expenses">Despesas / Balanço</button>
+<button data-page="dre">DRE mensal e anual</button><button data-page="settings">Configurações</button>
+</nav>
+<main>
+<section id="dashboard" class="page active">
+<div class="heading"><div><h2>Painel financeiro</h2><div class="sub">Acompanhamento de compras, vendas, saldos e resultado</div></div><span class="pill" id="periodTag"></span></div>
+<div class="toolbar"><label for="dashMonth">Período de análise</label><select id="dashMonth"></select><input id="dashYear" type="number" min="2000" max="2100" value="2026" style="width:110px"></div>
+<div class="cards" id="metrics"></div>
+<div class="grid2"><div class="panel"><h3>Resumo do período</h3><div id="summary"></div></div><div class="panel"><h3>Conferência operacional</h3><div id="checks"></div></div></div>
+
+<div class="panel" id="financeChartPanel" style="margin-top:14px">
+  <div class="heading" style="margin-bottom:10px">
+    <div><h3 style="margin:0">Gráfico financeiro</h3><div class="sub">Acompanhe a evolução dos indicadores por período</div></div>
+  </div>
+  <div class="toolbar" style="flex-wrap:wrap">
+    <label for="chartPeriod">Visualização</label>
+    <select id="chartPeriod"><option value="monthly">Mensal · 12 meses</option><option value="annual">Anual · 5 exercícios</option></select>
+    <label for="chartMetric">Indicador</label>
+    <select id="chartMetric">
+      <option value="sales">Vendas</option>
+      <option value="purchases">Compras</option>
+      <option value="received">Recebimentos</option>
+      <option value="paid">Pagamentos</option>
+      <option value="expenses">Despesas</option>
+      <option value="result">Resultado estimado</option>
+    </select>
+  </div>
+  <div id="financeChart" role="img" aria-label="Gráfico financeiro do período selecionado" style="width:100%;min-height:250px;overflow:hidden"></div>
+  <div id="financeChartCaption" class="note">Selecione o período e o indicador para atualizar o gráfico.</div>
+</div>
+</section>
+<section id="suppliers" class="page"><div class="heading"><div><h2>Cadastro de fornecedores</h2><div class="sub">Dados cadastrais conforme a planilha</div></div></div><div id="supplierForm"></div><div id="supplierTable"></div></section>
+<section id="clients" class="page"><div class="heading"><div><h2>Cadastro de clientes</h2><div class="sub">Dados cadastrais conforme a planilha</div></div></div><div id="clientForm"></div><div id="clientTable"></div></section>
+<section id="products" class="page"><div class="heading"><div><h2>Cadastro de produtos</h2><div class="sub">Código, descrição, fornecedor e unidade de medida</div></div></div><div id="productForm"></div><div id="productTable"></div></section>
+<section id="purchases" class="page"><div class="heading"><div><h2>Gestão de compras</h2><div class="sub">Fornecedor · custo total · valor unitário · quantidade · pago · saldo devedor</div></div></div><div id="purchaseForm"></div><div id="purchaseSummary"></div><div id="purchaseTable"></div></section>
+<section id="sales" class="page"><div class="heading"><div><h2>Gestão de vendas</h2><div class="sub">Cliente · valor total · valor unitário · quantidade · recebido · saldo a receber</div></div></div><div id="saleForm"></div><div id="saleSummary"></div><div id="saleTable"></div></section>
+<section id="invoices" class="page"><div class="heading"><div><h2>Fatura / Recibo com assinatura</h2><div class="sub">Selecione uma compra ou venda, confira os dados, colete a assinatura e só então gere a imagem final</div></div></div>
+<div class="panel"><div class="formgrid">
+<div class="field"><label>Tipo de documento</label><select id="invoiceType"><option value="sales">Venda / Cliente</option><option value="purchases">Compra / Fornecedor</option></select></div>
+<div class="field wide"><label>Movimentação</label><select id="invoiceMovement"></select></div>
+<div class="field"><label>Contato da empresa / destinatário</label><input id="invoiceContact" placeholder="Telefone / WhatsApp / e-mail"></div>
+<div class="field full"><label>Observação e condições</label><textarea id="invoiceObservation" rows="2" placeholder="Observações, condições de pagamento, prazo, entrega..."></textarea></div>
+</div>
+<div class="panel" style="background:#071a3d"><h3>Assinatura do recebedor</h3><canvas id="invoiceSignature" width="1000" height="180" style="display:block;width:100%;height:180px;background:#fff;border-radius:8px;touch-action:none;cursor:crosshair"></canvas>
+<div class="toolbar" style="margin-top:10px"><button class="secondary" id="clearInvoiceSignature">Limpar assinatura</button><button id="previewInvoice">Gerar visualização</button><button id="downloadInvoice" class="secondary" disabled>Baixar imagem PNG</button><button id="shareInvoice" disabled>Compartilhar</button></div></div>
+<div class="panel" style="margin-top:14px"><h3>Visualização da fatura</h3><div id="invoicePreview" class="empty">Selecione uma movimentação e clique em Gerar visualização.</div></div>
+</div></section>
+<section id="paymentReceipts" class="page">
+<div class="heading"><div><h2>Pagamentos / Recibos com assinatura</h2><div class="sub">Selecione um pagamento ou recebimento, confira os dados, colete a assinatura do recebedor e gere o recibo somente depois de assinado</div></div></div>
+<div class="panel">
+<div class="formgrid">
+<div class="field"><label>Tipo de recibo</label><select id="receiptDirection"><option value="payable">Pagamento a fornecedor</option><option value="receivable">Recebimento de cliente</option></select></div>
+<div class="field wide"><label>Movimentação de pagamento / recebimento</label><select id="receiptMovement"></select></div>
+<div class="field"><label>Contato / WhatsApp</label><input id="receiptContact" placeholder="Telefone / WhatsApp / e-mail"></div>
+<div class="field full"><label>Observação</label><textarea id="receiptObservation" rows="2" placeholder="Observações do pagamento ou recebimento"></textarea></div>
+</div>
+<div class="panel" style="background:#071a3d;margin-top:12px"><h3>Assinatura do recebedor</h3><canvas id="receiptSignature" width="1000" height="180" style="display:block;width:100%;height:180px;background:#fff;border-radius:8px;touch-action:none;cursor:crosshair"></canvas>
+<div class="toolbar" style="margin-top:10px"><button class="secondary" id="clearReceiptSignature">Limpar assinatura</button><button id="previewReceipt">Gerar visualização</button><button class="secondary" id="downloadReceipt" disabled>Baixar imagem PNG</button><button id="shareReceipt" disabled>Compartilhar</button></div></div>
+<div class="panel" style="margin-top:14px"><h3>Visualização do recibo</h3><div id="receiptPreview" class="empty">Selecione uma movimentação e clique em Gerar visualização.</div></div>
+</div>
+</section>
+<section id="payables" class="page"><div class="heading"><div><h2>Contas a pagar</h2><div class="sub">Notas de compra em aberto, pagamentos parciais e saldo atualizado por fornecedor</div></div></div><div id="payablesPanel"></div></section>
+<section id="receivables" class="page"><div class="heading"><div><h2>Contas a receber</h2><div class="sub">Faturas de venda em aberto, recebimentos parciais e saldo atualizado por cliente</div></div></div><div id="receivablesPanel"></div></section>
+<section id="expenses" class="page"><div class="heading"><div><h2>Despesas operacionais e balanço</h2><div class="sub">Custos semanais e mensais, apuração de estoque e resultado</div></div></div><div class="toolbar"><select id="expenseMonth"></select><input id="expenseYear" type="number" value="2026" min="2000" max="2100" style="width:110px"></div><div id="expenseForm"></div><div id="balance"></div></section>
+<section id="dre" class="page"><div class="heading"><div><h2>DRE mensal e anual</h2><div class="sub">Receitas, despesas, fundo de reserva e lucro líquido</div></div></div><div class="toolbar"><input id="dreYear" type="number" value="2026" min="2000" max="2100" style="width:110px"><button id="refreshDre">Atualizar DRE</button></div><div id="dreTable"></div></section>
+<section id="settings" class="page"><div class="heading"><div><h2>Configurações e segurança</h2><div class="sub">Banco local deste dispositivo</div></div></div><div class="panel"><h3>Dados locais</h3><p>Os registros ficam armazenados neste navegador/dispositivo, sem envio automático para nuvem.</p><p id="dbStatus" class="muted"></p><div class="toolbar"><button id="settingsBackup">Gerar backup JSON</button><button class="secondary" id="settingsRestore">Restaurar backup JSON</button><button class="danger" id="clearData">Apagar todos os dados</button></div><div class="note">Antes de atualizar ou trocar de computador, gere um backup e guarde o arquivo em local seguro. A restauração substitui os dados locais atuais pelos dados do arquivo escolhido.</div></div><div class="panel" style="margin-top:14px"><h3>Regra de cálculo reproduzida</h3><p>Compras: quantidade × valor unitário = custo total; saldo devedor = custo total − valor pago.</p><p>Vendas: quantidade × valor unitário = valor total; saldo a receber = valor total − valor recebido.</p><p>DRE: receitas − despesas = lucro líquido; fundo de reserva calculado em 10% das receitas, conforme a planilha.</p><p class="muted">A planilha contém fórmulas e indicadores operacionais adicionais na aba Plan1. A aplicação mantém esses indicadores em campos próprios, sujeitos à validação dos cálculos na homologação.</p></div><div class="panel" style="margin-top:14px" id="annualClosingPanel">
+<h3>Fechamento anual e continuidade do exercício</h3>
+<p>Apure o balanço gerencial de 31 de dezembro. Ao confirmar, o AUGE FINANÇAS guarda o fechamento e usa os saldos finais como abertura do exercício seguinte, mantendo todos os lançamentos e cadastros anteriores.</p>
+<div class="formgrid">
+<div class="field"><label for="closeYear">Exercício</label><input id="closeYear" type="number" min="2000" max="2100" value="2026"></div>
+<div class="field"><label for="openingCashInput">Caixa / bancos na abertura (R$)</label><input id="openingCashInput" type="number" step="0.01" value="0"></div>
+<div class="field"><label for="openingStockQtyInput">Estoque inicial (quantidade)</label><input id="openingStockQtyInput" type="number" step="0.001" value="0"></div>
+<div class="field"><label for="openingStockValueInput">Valor do estoque inicial (R$)</label><input id="openingStockValueInput" type="number" step="0.01" value="0"></div>
+<div class="field"><label for="otherAssetsInput">Outros ativos no fechamento (R$)</label><input id="otherAssetsInput" type="number" step="0.01" value="0"></div>
+<div class="field"><label for="otherLiabilitiesInput">Outros passivos no fechamento (R$)</label><input id="otherLiabilitiesInput" type="number" step="0.01" value="0"></div>
+</div>
+<div class="toolbar"><button id="previewAnnualClose" type="button">Conferir balanço anual</button><button id="confirmAnnualClose" type="button">Confirmar fechamento e preparar próximo ano</button></div>
+<div id="annualCloseResult" class="note">Informe os saldos de abertura e confira o balanço antes de confirmar.</div>
+<div id="annualCloseHistory"></div>
+</div>
+</div></section>
+</main></div><footer>AUGE FINANÇAS · Banco de dados local · AUGESETE & CIA</footer>
+<script>
+const MONTHS=['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
+const WEEKLY=['Combustíveis da 1ª semana','Combustíveis da 2ª semana','Combustíveis da 3ª semana','Combustíveis da 4ª semana','Alimentação em Serviço da 1ª semana','Alimentação em Serviço da 2ª semana','Alimentação em Serviço da 3ª semana','Alimentação em Serviço da 4ª semana','Outros'];
+const MONTHLY=['Financiamento de Frota','Manutenção de Frota','IPVA de Frota','Conta de Energia','Conta de Água','Conta de Internet','Conta de Celular','Contador','Impostos Simples Nacional','INSS sócio Administrador','Outros'];
+const DRE_REVENUES=['Receitas de Vendas em Geral','Outras Receitas 1','Outras Receitas 2','Outras Receitas 3','Investimentos'];
+const DRE_EXPENSES=['Combustíveis 1ª semana','Combustíveis 2ª semana','Combustíveis 3ª semana','Combustíveis 4ª semana','Alimentação 1ª semana','Alimentação 2ª semana','Alimentação 3ª semana','Alimentação 4ª semana','Manutenção de Frota','Fundo de Reserva (10%)','Outros Custos 1','Outros Custos 2','Outros Custos 3','Outros Custos 4'];
+const dbName='augesete_financas_producao'; let db;
+const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), num=n=>Number(n)||0, esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(dbName,3);r.onupgradeneeded=()=>{let d=r.result;['suppliers','clients','products','purchases','sales','expenses','dreExtras','settings','payments','annualClosings'].forEach(s=>{if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:'id',autoIncrement:true})})};r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)})}
+function localAll(store){return new Promise((res,rej)=>{let r=db.transaction(store).objectStore(store).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function localPut(store,obj){return new Promise((res,rej)=>{let tx=db.transaction(store,'readwrite'),r=tx.objectStore(store).put(obj);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function localClear(store){return new Promise((res,rej)=>{let tx=db.transaction(store,'readwrite');tx.objectStore(store).clear();tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+function localDelete(store,id){return new Promise((res,rej)=>{let tx=db.transaction(store,'readwrite');tx.objectStore(store).delete(Number(id));tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+function monthSelect(el){el.innerHTML=MONTHS.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');el.value=new Date().getMonth()+1}
+function period(obj){return `${obj.year||new Date().getFullYear()}-${String(obj.month||1).padStart(2,'0')}`}
+function inPeriod(x,m,y){return Number(x.month)===Number(m)&&Number(x.year)===Number(y)}
+function sum(a,k){return a.reduce((s,x)=>s+num(x[k]),0)}
+function formField(label,name,type='text',opts=null,wide=false){return `<div class="field ${wide?'wide':''}"><label>${label}</label>${opts?`<select name="${name}">${opts.map(o=>`<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('')}</select>`:`<input name="${name}" type="${type}" ${type==='number'?'step="0.01"':''}>`}</div>`}
+function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${headers.length}" class="empty">Nenhum registro cadastrado.</td></tr>`}</tbody></table></div>`}
+function actions(store,id){return `<div class="actions"><button class="danger" onclick="removeRecord('${store}',${id})">Excluir</button></div>`}
+window.removeRecord=async(store,id)=>{if(confirm('Confirma excluir este registro?')){await del(store,id);renderAll()}};
+function mountCrud(store,host,fields,headers,mapper){$(host+'Form').innerHTML=`<div class="panel"><h3>Novo cadastro</h3><form id="${store}Form" class="formgrid">${fields.map(f=>formField(...f)).join('')}<div class="field"><label>&nbsp;</label><button type="submit">Salvar cadastro</button></div></form></div>`;
+$(store+'Form').onsubmit=async e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));await put(store,o);e.target.reset();renderAll()};
+}
+async function renderCrud(store,host,headers,mapper){let data=await all(store);$(host+'Table').innerHTML=table(headers,data.map(x=>`<tr>${mapper(x)}<td>${actions(store,x.id)}</td></tr>`))}
+async function renderContacts(){let contactFields=[['Nome','name'],['Celular','phone'],['E-mail','email','email'],['Endereço','address','text',null,true],['Nº','number'],['Bairro','district'],['Cidade','city'],['Estado','state'],['CNPJ','cnpj'],['CPF','cpf']];
+mountCrud('suppliers','supplier',contactFields);mountCrud('clients','client',contactFields);
+await renderCrud('suppliers','supplier',['Nome','Celular','E-mail','Cidade','CNPJ/CPF','Ação'],x=>`<td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.email)}</td><td>${esc(x.city)}</td><td>${esc(x.cnpj||x.cpf)}</td>`);
+await renderCrud('clients','client',['Nome','Celular','E-mail','Cidade','CNPJ/CPF','Ação'],x=>`<td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.email)}</td><td>${esc(x.city)}</td><td>${esc(x.cnpj||x.cpf)}</td>`)}
+async function renderProducts(){let suppliers=await all('suppliers');mountCrud('products','product',[['Código','code'],['Descrição do produto','description'],['Fornecedor','supplier','text',suppliers.map(s=>({value:s.name,label:s.name}))],['Unidade de medida','unit']],);await renderCrud('products','product',['Código','Produto','Fornecedor','Unidade','Ação'],x=>`<td>${esc(x.code)}</td><td>${esc(x.description)}</td><td>${esc(x.supplier)}</td><td>${esc(x.unit)}</td>`)}
+async function renderTxn(store,host,isSale){let counterpart=await all(isSale?'clients':'suppliers'),products=await all('products'),pOpts=products.map(p=>({value:p.description,label:p.description})),cOpts=counterpart.map(c=>({value:c.name,label:c.name}));
+let fields=[['Data','date','date'],[isSale?'Cliente':'Fornecedor','counterpart','text',cOpts],['Produto','product','text',pOpts],['Quantidade','qty','number'],['Valor unitário (R$)','unitPrice','number'],['Total automático (R$)','totalPreview','number',null,true],['Status / forma de pagamento','condition','text',[{value:'A prazo',label:'A prazo — gerar conta em aberto'},{value:'À vista - Dinheiro',label:'À vista — Dinheiro'},{value:'À vista - PIX',label:'À vista — PIX'}]], [isSale?'Valor recebido inicial (R$)':'Valor pago inicial (R$)','paid','number']];
+$(host+'Form').innerHTML=`<div class="panel"><h3>Novo lançamento</h3><form id="${store}Form" class="formgrid">${fields.map(f=>formField(...f)).join('')}<div class="field"><label>&nbsp;</label><button type="submit">Registrar ${isSale?'venda':'compra'} e gerar documento</button></div></form><div class="note">A prazo: cria automaticamente uma conta em aberto. À vista em dinheiro ou PIX: registra a quitação e gera o recibo de pagamento/recebimento.</div></div>`;
+let form=$(store+'Form'),qtyInput=form.elements.qty,priceInput=form.elements.unitPrice,totalInput=form.elements.totalPreview,conditionInput=form.elements.condition,paidInput=form.elements.paid;totalInput.readOnly=true;totalInput.value='0.00';
+const calc=()=>{let total=num(qtyInput.value)*num(priceInput.value);totalInput.value=total.toFixed(2);if(conditionInput.value!=='A prazo'){paidInput.value=total.toFixed(2);paidInput.readOnly=true}else{paidInput.value='0.00';paidInput.readOnly=false}};qtyInput.addEventListener('input',calc);priceInput.addEventListener('input',calc);conditionInput.addEventListener('change',calc);calc();
+form.onsubmit=async e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));let d=new Date(o.date+'T12:00:00');o.month=d.getMonth()+1;o.year=d.getFullYear();o.qty=num(o.qty);o.unitPrice=num(o.unitPrice);o.total=Number((o.qty*o.unitPrice).toFixed(2));o.paid=o.condition==='A prazo'?0:o.total;if(o.paid>o.total+0.001){alert('O valor pago não pode superar o total do documento.');return}o.balance=Math.max(0,Number((o.total-o.paid).toFixed(2)));o.counterpartType=isSale?'Cliente':'Fornecedor';o.invoiceNumber=(isSale?'VEN':'COM')+'-'+Date.now();o.paymentStatus=o.balance<=0?'QUITADO':'EM ABERTO';let id=await put(store,o);if(o.paid>0){await put('payments',{transactionId:id,direction:isSale?'receivable':'payable',date:o.date,amount:o.paid,method:o.condition.includes('PIX')?'PIX':'Dinheiro',notes:'Pagamento à vista no lançamento',counterpart:o.counterpart,invoiceNumber:o.invoiceNumber})}e.target.reset();totalInput.value='0.00';await renderAll();generateInvoice({...o,id},isSale)};
+let rows=(await all(store)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+rows.forEach(x=>{x.balance=Math.max(0,Number((num(x.total)-num(x.paid)).toFixed(2)));x.paymentStatus=x.balance<=0?'QUITADO':'EM ABERTO'});
+$(host+'Table').innerHTML=table(['Data',isSale?'Cliente':'Fornecedor','Produto','Qtd.','Valor unitário','Total','Pago/recebido','Saldo','Status','Documentos'],rows.map(x=>`<tr><td>${esc(x.date||'')}</td><td>${esc(x.counterpart)}</td><td>${esc(x.product)}</td><td class="num">${num(x.qty).toLocaleString('pt-BR')}</td><td class="num">${money(x.unitPrice)}</td><td class="num">${money(x.total)}</td><td class="num">${money(x.paid)}</td><td class="num">${money(x.balance)}</td><td><span class="pill">${esc(x.paymentStatus)}</span><br><small>${esc(x.condition||'')}</small></td><td><div class="actions"><button onclick="generateInvoiceById('${store}',${x.id})">Fatura</button><button onclick="openPayment('${store}',${x.id})" ${x.balance<=0?'disabled':''}>Pagamento</button></div></td></tr>`));
+let m=Number($(isSale?'dashMonth':'expenseMonth').value),y=Number($(isSale?'dashYear':'expenseYear').value),arr=rows.filter(x=>inPeriod(x,m,y));
+let total=sum(arr,'total'),paid=sum(arr,'paid'),qty=sum(arr,'qty'),bal=arr.reduce((a,x)=>a+x.balance,0);
+$(host+'Summary').innerHTML=`<div class="cards"><div class="card"><div class="metric-label">Total ${isSale?'vendido':'comprado'}</div><div class="metric">${money(total)}</div></div><div class="card"><div class="metric-label">Quantidade</div><div class="metric">${qty.toLocaleString('pt-BR')}</div></div><div class="card"><div class="metric-label">${isSale?'Recebido':'Pago'}</div><div class="metric">${money(paid)}</div></div><div class="card"><div class="metric-label">${isSale?'A receber':'A pagar'}</div><div class="metric">${money(bal)}</div></div></div>`;
+}
+async function renderExpenses(){let m=Number($('expenseMonth').value),y=Number($('expenseYear').value);let fields=[['Data','date','date'],['Categoria','category','text',[...WEEKLY,...MONTHLY].map(x=>({value:x,label:x}))],['Descrição','description'],['Valor (R$)','amount','number'],['Tipo','kind','text',[{value:'Semanal',label:'Custo semanal'},{value:'Mensal',label:'Custo mensal'}]]];
+$('expenseForm').innerHTML=`<div class="panel"><h3>Lançar despesa</h3><form id="expenseEntry" class="formgrid">${fields.map(f=>formField(...f)).join('')}<div class="field"><label>&nbsp;</label><button>Salvar despesa</button></div></form></div>`;
+$('expenseEntry').onsubmit=async e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));let d=new Date(o.date+'T12:00:00');o.month=d.getMonth()+1;o.year=d.getFullYear();o.amount=num(o.amount);await put('expenses',o);renderAll()};
+let ex=(await all('expenses')).filter(x=>inPeriod(x,m,y)),wk=ex.filter(x=>x.kind==='Semanal'),mo=ex.filter(x=>x.kind==='Mensal');
+let purchases=(await all('purchases')).filter(x=>inPeriod(x,m,y)),sales=(await all('sales')).filter(x=>inPeriod(x,m,y));
+let pqty=sum(purchases,'qty'),pcost=sum(purchases,'total'),sqty=sum(sales,'qty'),srev=sum(sales,'total');
+let settings=await all('settings'),initial=num(settings.find(x=>x.key==='openingStock')?.value),closing=initial+pqty-sqty;
+let weekly=sum(wk,'amount'),monthly=sum(mo,'amount'),gross=srev-(pqty?pcost/pqty*sqty:0),net=gross-weekly-monthly;
+$('balance').innerHTML=`<div class="cards"><div class="card"><div class="metric-label">Custos semanais</div><div class="metric">${money(weekly)}</div></div><div class="card"><div class="metric-label">Custos mensais</div><div class="metric">${money(monthly)}</div></div><div class="card"><div class="metric-label">Estoque atual (qtd.)</div><div class="metric">${closing.toLocaleString('pt-BR')}</div></div><div class="card"><div class="metric-label">Lucro líquido estimado</div><div class="metric ${net>=0?'positive':'negative'}">${money(net)}</div></div></div>
+<div class="panel"><h3>Apuração do resultado final — ${MONTHS[m-1]} / ${y}</h3>${table(['Indicador','Valor','Indicador','Valor'],[
+`<tr><td>Valor dos custos semanais</td><td class="num">${money(weekly)}</td><td>Valor dos custos mensais</td><td class="num">${money(monthly)}</td></tr>`,
+`<tr><td>Quantidade comprada</td><td class="num">${pqty}</td><td>Quantidade vendida</td><td class="num">${sqty}</td></tr>`,
+`<tr><td>Custo total das compras</td><td class="num">${money(pcost)}</td><td>Valor total das vendas</td><td class="num">${money(srev)}</td></tr>`,
+`<tr><td>Custo unitário médio</td><td class="num">${money(pqty?pcost/pqty:0)}</td><td>Valor unitário médio de venda</td><td class="num">${money(sqty?srev/sqty:0)}</td></tr>`,
+`<tr><td>Estoque inicial</td><td class="num">${initial}</td><td>Estoque atual estimado</td><td class="num">${closing}</td></tr>`,
+`<tr><td>Lucro bruto estimado</td><td class="num">${money(gross)}</td><td>Lucro líquido estimado</td><td class="num">${money(net)}</td></tr>`
+])}</div><div class="panel" style="margin-top:14px"><h3>Despesas lançadas no período</h3>${table(['Data','Categoria','Descrição','Tipo','Valor','Ação'],ex.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td>${esc(x.kind)}</td><td class="num">${money(x.amount)}</td><td>${actions('expenses',x.id)}</td></tr>`))}</div>`;
+}
+async function renderDre(){let y=Number($('dreYear').value),sales=await all('sales'),expenses=await all('expenses'),extras=await all('dreExtras');let rows=[];
+for(let i=1;i<=12;i++){let ss=sales.filter(x=>inPeriod(x,i,y)),ee=expenses.filter(x=>inPeriod(x,i,y)),xx=extras.filter(x=>inPeriod(x,i,y));let revenue=sum(ss,'total')+sum(xx.filter(x=>x.kind==='Receita'),'amount');let reserve=revenue*.10;let expense=sum(ee,'amount')+sum(xx.filter(x=>x.kind==='Despesa'),'amount')+reserve;rows.push({month:MONTHS[i-1],revenue,expenses:expense,profit:revenue-expense,reserve})}
+let total={revenue:sum(rows,'revenue'),expenses:sum(rows,'expenses'),profit:sum(rows,'profit'),reserve:sum(rows,'reserve')};
+$('dreTable').innerHTML=`<div class="panel"><h3>DRE FINANCEIRO — ${y}</h3>${table(['Descrição',...MONTHS,'TOTAL ANUAL'],[
+`<tr><th>RECEITAS</th>${rows.map(x=>`<td class="num">${money(x.revenue)}</td>`).join('')}<td class="num">${money(total.revenue)}</td></tr>`,
+`<tr><td>Receitas de vendas e outras receitas</td>${rows.map(x=>`<td class="num">${money(x.revenue)}</td>`).join('')}<td class="num">${money(total.revenue)}</td></tr>`,
+`<tr><th>DESPESAS (inclui reserva de 10%)</th>${rows.map(x=>`<td class="num">${money(x.expenses)}</td>`).join('')}<td class="num">${money(total.expenses)}</td></tr>`,
+`<tr><td>Fundo de Reserva (10%)</td>${rows.map(x=>`<td class="num">${money(x.reserve)}</td>`).join('')}<td class="num">${money(total.reserve)}</td></tr>`,
+`<tr><th>LUCRO LÍQUIDO</th>${rows.map(x=>`<td class="num ${x.profit>=0?'positive':'negative'}">${money(x.profit)}</td>`).join('')}<td class="num ${total.profit>=0?'positive':'negative'}">${money(total.profit)}</td></tr>`
+])}</div><div class="panel" style="margin-top:14px"><h3>Outras receitas / ajustes da DRE</h3><form id="dreExtraForm" class="formgrid">${formField('Mês','month','text',MONTHS.map((m,i)=>({value:i+1,label:m})))}${formField('Tipo','kind','text',[{value:'Receita',label:'Receita'},{value:'Despesa',label:'Despesa'}])}${formField('Descrição','description')}${formField('Valor (R$)','amount','number')}<div class="field"><label>&nbsp;</label><button>Adicionar à DRE</button></div></form><div id="dreExtrasList"></div></div>`;
+$('dreExtraForm').onsubmit=async e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));o.month=Number(o.month);o.year=y;o.amount=num(o.amount);await put('dreExtras',o);renderDre()};
+let extraList=extras.filter(x=>x.year===y);$('dreExtrasList').innerHTML=table(['Mês','Tipo','Descrição','Valor','Ação'],extraList.map(x=>`<tr><td>${MONTHS[x.month-1]}</td><td>${esc(x.kind)}</td><td>${esc(x.description)}</td><td>${money(x.amount)}</td><td>${actions('dreExtras',x.id)}</td></tr>`));
+}
+
+function chartCompact(value){
+  const n=num(value),abs=Math.abs(n);
+  if(abs>=1000000)return 'R$ '+(n/1000000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi';
+  if(abs>=1000)return 'R$ '+(n/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil';
+  return 'R$ '+n.toLocaleString('pt-BR',{maximumFractionDigits:0});
+}
+async function renderFinanceChart(){
+  const host=$('financeChart');if(!host)return;
+  const mode=$('chartPeriod').value,metric=$('chartMetric').value;
+  const selectedYear=Number($('dashYear').value)||new Date().getFullYear();
+  const purchases=await all('purchases'),sales=await all('sales'),expenses=await all('expenses');
+  const labels=[],values=[];
+  const getValue=(year,month)=>{
+    const pp=purchases.filter(x=>Number(x.year)===year&&(month==null||Number(x.month)===month));
+    const ss=sales.filter(x=>Number(x.year)===year&&(month==null||Number(x.month)===month));
+    const ee=expenses.filter(x=>Number(x.year)===year&&(month==null||Number(x.month)===month));
+    const sold=sum(ss,'total'),bought=sum(pp,'total'),received=sum(ss,'paid'),paid=sum(pp,'paid'),cost=sum(ee,'amount');
+    return ({sales:sold,purchases:bought,received,paid,expenses:cost,result:sold-bought-cost})[metric]||0;
+  };
+  if(mode==='monthly'){
+    for(let m=1;m<=12;m++){labels.push(MONTHS[m-1].slice(0,3));values.push(getValue(selectedYear,m))}
+  }else{
+    for(let y=selectedYear-4;y<=selectedYear;y++){labels.push(String(y));values.push(getValue(y,null))}
+  }
+  const maxAbs=Math.max(1,...values.map(v=>Math.abs(v))),minVal=Math.min(0,...values),maxVal=Math.max(0,...values);
+  const width=960,height=310,left=76,right=22,top=22,bottom=54,plotW=width-left-right,plotH=height-top-bottom;
+  const range=maxVal-minVal||1,zeroY=top+(maxVal/range)*plotH;
+  const step=plotW/values.length,barW=Math.min(mode==='monthly'?42:90,step*.58);
+  let grid='';
+  for(let i=0;i<=4;i++){
+    const val=maxVal-(range*i/4),y=top+(plotH*i/4);
+    grid+=`<line x1="${left}" y1="${y}" x2="${width-right}" y2="${y}" stroke="#23476b" stroke-width="1" opacity=".75"/><text x="${left-10}" y="${y+4}" text-anchor="end" fill="#9db7d4" font-size="12">${chartCompact(val)}</text>`;
+  }
+  let bars='';
+  values.forEach((v,i)=>{
+    const x=left+i*step+(step-barW)/2;
+    const rawHeight=Math.abs(v)/range*plotH;
+    const h=v===0?3:Math.max(2,rawHeight);
+    const y=v>0?zeroY-h:(v<0?zeroY:zeroY-1.5);
+    const fill=v<0?'#ff5964':'#00bdf5';
+    bars+=`<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="2" fill="${fill}" opacity="${v===0?'.55':'.9'}"><title>${labels[i]}: ${money(v)}</title></rect><text x="${x+barW/2}" y="${height-25}" text-anchor="middle" fill="#c4d8ed" font-size="${mode==='monthly'?12:14}">${labels[i]}</text>`;
+  });
+  const title=$('chartMetric').selectedOptions[0].textContent;
+  host.innerHTML=`<svg viewBox="0 0 ${width} ${height}" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;max-width:100%;font-family:Segoe UI,Arial,sans-serif">${grid}<line x1="${left}" y1="${zeroY}" x2="${width-right}" y2="${zeroY}" stroke="#7ea4c8" stroke-width="1.5"/>${bars}</svg>`;
+  const total=values.reduce((a,b)=>a+b,0);
+  $('financeChartCaption').textContent=(values.every(v=>v===0)?'Sem lançamentos neste intervalo; os meses/anos aparecem zerados. · ':'')+(mode==='monthly'?`${title} · ${selectedYear} · Total do ano: ${money(total)} · Cada coluna representa um mês.`:`${title} · ${selectedYear-4} a ${selectedYear} · Total do intervalo: ${money(total)}.`);
+}
+
+async function renderDashboard(){let m=Number($('dashMonth').value),y=Number($('dashYear').value),p=(await all('purchases')).filter(x=>inPeriod(x,m,y)),s=(await all('sales')).filter(x=>inPeriod(x,m,y)),e=(await all('expenses')).filter(x=>inPeriod(x,m,y));let bought=sum(p,'total'),sold=sum(s,'total'),paid=sum(p,'paid'),received=sum(s,'paid'),ap=sum(p,'balance'),ar=sum(s,'balance'),cost=sum(e,'amount'),net=sold-bought-cost;
+$('periodTag').textContent=MONTHS[m-1]+' / '+y;
+$('metrics').innerHTML=[['VENDAS',money(sold)],['COMPRAS',money(bought)],['A RECEBER',money(ar)],['A PAGAR',money(ap)]].map(x=>`<div class="card"><div class="metric-label">${x[0]}</div><div class="metric">${x[1]}</div></div>`).join('');
+$('summary').innerHTML=`<p>Recebimentos: <b>${money(received)}</b></p><p>Pagamentos: <b>${money(paid)}</b></p><p>Despesas operacionais: <b>${money(cost)}</b></p><p>Resultado simplificado do período: <b class="${net>=0?'positive':'negative'}">${money(net)}</b></p>`;
+$('checks').innerHTML=`<p>Compras registradas: <b>${p.length}</b></p><p>Vendas registradas: <b>${s.length}</b></p><p>Despesas registradas: <b>${e.length}</b></p><p>Saldo de clientes: <b>${money(ar)}</b></p><p>Saldo de fornecedores: <b>${money(ap)}</b></p>`;
+}
+
+async function generateInvoiceById(store,id){let x=(await all(store)).find(a=>a.id===id);if(x)generateInvoice(x,store==='sales')}
+function drawDocumentCanvas(title,subtitle,rows,filename,whatsappText){let c=document.createElement('canvas');c.width=1100;c.height=Math.max(900,420+rows.length*66);let g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#0b4d83';g.lineWidth=5;g.strokeRect(18,18,c.width-36,c.height-36);
+g.fillStyle='#082b50';g.fillRect(22,22,c.width-44,150);g.fillStyle='#ffffff';g.font='bold 43px Segoe UI,Arial';g.fillText('AUGESETE & CIA',58,82);g.font='22px Segoe UI,Arial';g.fillText('AUGE FINANÇAS  ·  CONTROLE FINANCEIRO',60,122);g.font='bold 34px Segoe UI,Arial';g.fillStyle='#082b50';g.fillText(title,60,235);g.font='21px Segoe UI,Arial';g.fillStyle='#45627e';g.fillText(subtitle,62,280);
+g.fillStyle='#eaf3fa';g.fillRect(55,315,c.width-110,54);g.fillStyle='#082b50';g.font='bold 20px Segoe UI,Arial';g.fillText('DESCRIÇÃO',78,350);g.textAlign='right';g.fillText('INFORMAÇÃO',1018,350);g.textAlign='left';let y=405;
+rows.forEach((r,i)=>{g.fillStyle=i%2?'#ffffff':'#f2f7fb';g.fillRect(55,y-38,c.width-110,58);g.fillStyle='#193b5c';g.font='22px Segoe UI,Arial';g.fillText(String(r[0]),78,y);g.textAlign='right';g.font='bold 22px Segoe UI,Arial';g.fillText(String(r[1]),1018,y);g.textAlign='left';y+=66});
+g.strokeStyle='#9bb1c4';g.lineWidth=2;g.beginPath();g.moveTo(65,y+65);g.lineTo(480,y+65);g.moveTo(620,y+65);g.lineTo(1035,y+65);g.stroke();g.fillStyle='#45627e';g.font='18px Segoe UI,Arial';g.fillText('Assinatura / responsável',65,y+98);g.fillText('Assinatura / conferência',620,y+98);g.font='17px Segoe UI,Arial';g.fillStyle='#6d8295';g.fillText('AUGESETE & CIA · Documento gerado pelo AUGE FINANÇAS',60,c.height-55);
+c.toBlob(async blob=>{let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);let file=new File([blob],filename,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:title,text:whatsappText});return}catch(e){}}window.open('https://wa.me/?text='+encodeURIComponent(whatsappText+' A imagem foi baixada; anexe o arquivo '+filename+' à conversa.'),'_blank')},'image/png')}
+let invoiceCurrent=null,invoiceImageBlob=null,invoiceImageName='';
+function goPage(page){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page))}
+async function populateInvoiceMovements(){let store=$('invoiceType').value,items=await all(store);$('invoiceMovement').innerHTML=items.sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(x=>`<option value="${x.id}">${esc(x.date||'')} · ${esc(x.counterpart||'')} · ${esc(x.invoiceNumber||('#'+x.id))} · ${money(x.total)}</option>`).join('')||'<option value="">Nenhuma movimentação cadastrada</option>';let first=items.find(x=>String(x.id)===$('invoiceMovement').value)||items[0];if(first){let counterpart=await all(store==='sales'?'clients':'suppliers');let c=counterpart.find(y=>y.name===first.counterpart)||{};$('invoiceContact').value=c.phone||c.email||''}invoiceCurrent=null;$('invoicePreview').innerHTML='Selecione Gerar visualização para conferir a fatura.';$('downloadInvoice').disabled=$('shareInvoice').disabled=true}
+async function selectedInvoice(){let store=$('invoiceType').value,id=Number($('invoiceMovement').value);let x=(await all(store)).find(a=>a.id===id);if(!x)return null;let cs=await all(store==='sales'?'clients':'suppliers');return {x,store,isSale:store==='sales',contact:cs.find(c=>c.name===x.counterpart)||{}}}
+function signatureCanvas(){return $('invoiceSignature')}
+function clearSignature(){let c=signatureCanvas();c.getContext('2d').clearRect(0,0,c.width,c.height)}
+function signatureHasInk(canvas){let d=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;for(let i=3;i<d.length;i+=4)if(d[i]>0)return true;return false}
+function initSignature(){let c=signatureCanvas(),ctx=c.getContext('2d'),drawing=false;ctx.strokeStyle='#071a3d';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';function point(e){let r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}c.onpointerdown=e=>{drawing=true;invoiceImageBlob=null;$('downloadInvoice').disabled=$('shareInvoice').disabled=true;c.setPointerCapture(e.pointerId);let p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)};c.onpointermove=e=>{if(!drawing)return;let p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke()};c.onpointerup=c.onpointercancel=()=>drawing=false}
+async function makeInvoicePreview(){if(!signatureHasInk(signatureCanvas())){alert('A assinatura do recebedor é obrigatória para gerar a fatura.');return}let chosen=await selectedInvoice();if(!chosen){alert('Selecione uma movimentação.');return}let {x,store,isSale,contact}=chosen,c=document.createElement('canvas'),g=c.getContext('2d');c.width=1000;c.height=1220;
+g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#d7e2ec';g.lineWidth=2;g.strokeRect(18,18,964,1184);
+g.fillStyle='#071a3d';g.fillRect(20,20,960,175);g.fillStyle='#16d9ff';g.font='bold 43px Segoe UI,Arial';g.fillText('AUGESETE & CIA',58,83);g.fillStyle='#eaf4ff';g.font='19px Segoe UI,Arial';g.fillText('Distribuidora de Queijos da Serra da Canastra',60,121);g.fillStyle='#8feaff';g.font='bold 17px Segoe UI,Arial';g.fillText('GESTÃO FINANCEIRA',60,158);
+g.fillStyle='#102d55';g.font='bold 29px Segoe UI,Arial';g.fillText(isSale?'FATURA DE VENDA':'FATURA DE COMPRA',58,245);g.fillStyle='#405a75';g.font='17px Segoe UI,Arial';
+let details=[['Data',x.date||'—'],[isSale?'Cliente':'Fornecedor',x.counterpart||'—'],['Documento',x.invoiceNumber||'—'],['Contato',$('invoiceContact').value||contact.phone||contact.email||'—'],['Endereço',[contact.address,contact.number,contact.district,contact.city,contact.state].filter(Boolean).join(', ')||'—']];
+let yy=292;details.forEach(d=>{g.fillStyle='#344f6d';g.font='bold 17px Segoe UI,Arial';g.fillText(d[0]+':',60,yy);g.fillStyle='#173453';g.font='17px Segoe UI,Arial';let val=String(d[1]);g.fillText(val.length>74?val.slice(0,71)+'…':val,180,yy);yy+=37});
+let ty=495;g.fillStyle='#e7f0fc';g.fillRect(55,ty,890,54);g.fillStyle='#142d50';g.font='bold 16px Segoe UI,Arial';g.fillText('DESCRIÇÃO',75,ty+34);g.textAlign='right';g.fillText('QTD.',650,ty+34);g.fillText('UNITÁRIO',800,ty+34);g.fillText('TOTAL',925,ty+34);g.textAlign='left';g.fillStyle='#334e6e';g.font='17px Segoe UI,Arial';g.fillText(String(x.product||'—'),75,ty+91);g.textAlign='right';g.fillText(num(x.qty).toLocaleString('pt-BR'),650,ty+91);g.fillText(money(x.unitPrice),800,ty+91);g.font='bold 17px Segoe UI,Arial';g.fillText(money(x.total),925,ty+91);g.textAlign='left';g.strokeStyle='#d8e2ec';g.beginPath();g.moveTo(55,ty+115);g.lineTo(945,ty+115);g.stroke();
+let by=ty+155;g.fillStyle='#f4f8fc';g.fillRect(55,by,890,160);[['Valor total',money(x.total)],['Forma / condição',x.condition||'A prazo'],['Pago / recebido',money(x.paid)],['Saldo em aberto',money(Math.max(0,num(x.total)-num(x.paid)))]].forEach((r,i)=>{let y=by+34+i*34;g.fillStyle='#405a75';g.font='17px Segoe UI,Arial';g.fillText(r[0],78,y);g.textAlign='right';g.fillStyle='#102d50';g.font='bold 17px Segoe UI,Arial';g.fillText(r[1],920,y);g.textAlign='left'});
+let obs=$('invoiceObservation').value.trim();if(obs){g.fillStyle='#f8fafc';g.fillRect(55,by+180,890,70);g.fillStyle='#405a75';g.font='bold 15px Segoe UI,Arial';g.fillText('OBSERVAÇÕES / CONDIÇÕES',75,by+207);g.font='15px Segoe UI,Arial';g.fillText(obs.slice(0,105),75,by+233)}
+let sy=by+280;
+g.strokeStyle='#8298ad';g.lineWidth=1.5;g.beginPath();g.moveTo(315,sy+85);g.lineTo(685,sy+85);g.stroke();
+let sig=signatureCanvas();
+try{
+  // Assinatura do recebedor centralizada imediatamente acima da linha identificada.
+  g.drawImage(sig,315,sy-5,370,82);
+}catch(e){}
+g.fillStyle='#526a82';g.font='bold 15px Segoe UI,Arial';g.textAlign='center';
+g.fillText('Assinatura do recebedor',500,sy+111);g.textAlign='left';
+g.fillStyle='#74879a';g.font='13px Segoe UI,Arial';g.fillText('AUGESETE & CIA  ·  Documento emitido pelo AUGE FINANÇAS',58,1170);
+invoiceCurrent={x,store,isSale};invoiceImageName=(x.invoiceNumber||'FATURA')+'.png';invoiceImageBlob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));let url=URL.createObjectURL(invoiceImageBlob);$('invoicePreview').innerHTML=`<img src="${url}" alt="Pré-visualização da fatura" style="display:block;width:min(100%,650px);height:auto;margin:auto;background:white;border-radius:8px">`;$('downloadInvoice').disabled=$('shareInvoice').disabled=false}
+async function downloadInvoiceImage(){if(!invoiceImageBlob)return;let a=document.createElement('a');a.href=URL.createObjectURL(invoiceImageBlob);a.download=invoiceImageName;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function shareInvoiceImage(){if(!invoiceImageBlob)return;let file=new File([invoiceImageBlob],invoiceImageName,{type:'image/png'});let msg='Segue a fatura '+(invoiceCurrent?.x.invoiceNumber||'')+'. Total: '+money(invoiceCurrent?.x.total)+'.';if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Fatura AUGESETE & CIA',text:msg});return}catch(e){}}await downloadInvoiceImage();window.open('https://wa.me/?text='+encodeURIComponent(msg+' A imagem foi baixada; anexe o PNG à conversa.'),'_blank')}
+async function openInvoiceStudio(store,id){goPage('invoices');$('invoiceType').value=store;await populateInvoiceMovements();$('invoiceMovement').value=String(id);clearSignature();invoiceImageBlob=null;$('invoiceObservation').value='';$('invoicePreview').textContent='Assine no campo acima e clique em Gerar visualização.';$('downloadInvoice').disabled=$('shareInvoice').disabled=true}
+function generateInvoice(x,isSale){openInvoiceStudio(isSale?'sales':'purchases',x.id)}
+window.generateInvoiceById=generateInvoiceById;
+async function registerPayment(store,id,amount,date,method,notes){
+let x=(await all(store)).find(a=>a.id===Number(id));if(!x)throw Error('Lançamento não encontrado');
+let value=num(amount);if(value<=0||value>x.balance+0.001)throw Error('Informe um valor maior que zero e não superior ao saldo em aberto.');
+x.paid=num(x.paid)+value;x.balance=Math.max(0,Number((x.total-x.paid).toFixed(2)));x.paymentStatus=x.balance<=0?'QUITADO':'EM ABERTO';await put(store,x);
+let p={transactionId:x.id,direction:store==='sales'?'receivable':'payable',date,amount:value,method,notes,counterpart:x.counterpart,invoiceNumber:x.invoiceNumber};let pid=await put('payments',p);
+await renderAll();goPage('paymentReceipts');$('receiptDirection').value=p.direction;await populatePaymentReceiptMovements();$('receiptMovement').value=String(pid);$('receiptObservation').value=notes||'';clearReceiptSignature();invoiceReceiptBlob=null;$('receiptPreview').textContent='Pagamento registrado. Colete a assinatura e clique em Gerar visualização.';$('downloadReceipt').disabled=$('shareReceipt').disabled=true;
+return pid;
+}
+window.openPayment=async(store,id)=>{let x=(await all(store)).find(a=>a.id===Number(id));if(!x)return;let amount=prompt('Saldo em aberto: '+money(x.balance)+'\nInforme o valor do pagamento/recebimento:');if(amount===null)return;let date=prompt('Data do pagamento (AAAA-MM-DD):',new Date().toISOString().slice(0,10));if(!date)return;let method=prompt('Forma de pagamento:', 'PIX')||'Não informado';let notes=prompt('Observação (opcional):','')||'';try{await registerPayment(store,id,amount.replace(',','.'),date,method,notes)}catch(e){alert(e.message)}};
+async function renderAccounts(isReceivable){let store=isReceivable?'sales':'purchases',direction=isReceivable?'receivable':'payable',records=(await all(store)).filter(x=>num(x.balance)>0.009),names=[...new Set(records.map(x=>x.counterpart).filter(Boolean))];let host=$(isReceivable?'receivablesPanel':'payablesPanel');host.innerHTML=`<div class="panel"><div class="toolbar"><label>Filtrar por ${isReceivable?'cliente':'fornecedor'}</label><select id="${direction}Filter"><option value="">Todos</option>${names.map(n=>`<option>${esc(n)}</option>`).join('')}</select></div><div id="${direction}Table"></div></div><div class="panel" style="margin-top:14px"><h3>Registrar ${isReceivable?'recebimento':'pagamento'}</h3><form id="${direction}Form" class="formgrid"><div class="field wide"><label>Documento em aberto</label><select name="transactionId" required>${records.map(x=>`<option value="${x.id}">${esc(x.invoiceNumber||'#'+x.id)} · ${esc(x.counterpart)} · Saldo ${money(x.balance)}</option>`).join('')}</select></div><div class="field"><label>Valor</label><input name="amount" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Data</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}" required></div><div class="field"><label>Forma</label><select name="method"><option>PIX</option><option>Dinheiro</option><option>Transferência</option><option>Cartão</option><option>Boleto</option><option>Outro</option></select></div><div class="field"><label>Observação</label><input name="notes"></div><div class="field"><label>&nbsp;</label><button ${records.length?'':'disabled'}>Confirmar ${isReceivable?'recebimento':'pagamento'} e gerar recibo</button></div></form></div><div class="panel" style="margin-top:14px"><h3>Histórico de movimentações</h3><div id="${direction}History"></div></div>`;
+const draw=()=>{let f=$(direction+'Filter').value,filtered=records.filter(x=>!f||x.counterpart===f);$(direction+'Table').innerHTML=table(['Documento','Data','Nome','Total','Pago/recebido','Saldo','Ação'],filtered.map(x=>`<tr><td>${esc(x.invoiceNumber||x.id)}</td><td>${esc(x.date)}</td><td>${esc(x.counterpart)}</td><td>${money(x.total)}</td><td>${money(x.paid)}</td><td>${money(x.balance)}</td><td><button onclick="openPayment('${store}',${x.id})">Baixar saldo</button></td></tr>`))};$(direction+'Filter').onchange=draw;draw();
+$(direction+'Form').onsubmit=async e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));try{await registerPayment(store,o.transactionId,o.amount,o.date,o.method,o.notes);await renderAccounts(isReceivable)}catch(err){alert(err.message)}};
+let payments=(await all('payments')).filter(x=>x.direction===direction).sort((a,b)=>String(b.date).localeCompare(String(a.date)));$(direction+'History').innerHTML=table(['Data','Documento','Nome','Valor','Forma','Observação'],payments.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.invoiceNumber||x.transactionId)}</td><td>${esc(x.counterpart)}</td><td>${money(x.amount)}</td><td>${esc(x.method)}</td><td>${esc(x.notes)}</td></tr>`));
+}
+let invoiceReceiptBlob=null,receiptImageName='RECIBO.png',receiptCurrent=null;
+async function populatePaymentReceiptMovements(){
+let dir=$('receiptDirection').value,pays=(await all('payments')).filter(x=>x.direction===dir).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+$('receiptMovement').innerHTML=pays.map(x=>`<option value="${x.id}">${esc(x.date||'')} · ${esc(x.counterpart||'')} · ${esc(x.invoiceNumber||('#'+x.transactionId))} · ${money(x.amount)} · ${esc(x.method||'')}</option>`).join('')||'<option value="">Nenhum pagamento / recebimento registrado</option>';
+let first=pays[0];if(first){let store=dir==='receivable'?'clients':'suppliers',contacts=await all(store),c=contacts.find(y=>y.name===first.counterpart)||{};$('receiptContact').value=c.phone||c.email||''}
+receiptCurrent=null;invoiceReceiptBlob=null;$('receiptPreview').textContent='Selecione uma movimentação e clique em Gerar visualização.';$('downloadReceipt').disabled=$('shareReceipt').disabled=true;
+}
+function receiptSignatureCanvas(){return $('receiptSignature')}
+function clearReceiptSignature(){let c=receiptSignatureCanvas();c.getContext('2d').clearRect(0,0,c.width,c.height)}
+function initReceiptSignature(){let c=receiptSignatureCanvas(),ctx=c.getContext('2d'),drawing=false;ctx.strokeStyle='#071a3d';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';function point(e){let r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}c.onpointerdown=e=>{drawing=true;invoiceReceiptBlob=null;$('downloadReceipt').disabled=$('shareReceipt').disabled=true;c.setPointerCapture(e.pointerId);let p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)};c.onpointermove=e=>{if(!drawing)return;let p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke()};c.onpointerup=c.onpointercancel=()=>drawing=false}
+async function makeReceiptPreview(){
+if(!signatureHasInk(receiptSignatureCanvas())){alert('A assinatura do recebedor é obrigatória para gerar o recibo.');return}
+let id=Number($('receiptMovement').value),payment=(await all('payments')).find(x=>x.id===id);if(!payment){alert('Selecione um pagamento ou recebimento.');return}
+let dir=payment.direction,isReceivable=dir==='receivable',store=isReceivable?'sales':'purchases',transaction=(await all(store)).find(x=>x.id===payment.transactionId)||{},contacts=await all(isReceivable?'clients':'suppliers'),contact=contacts.find(c=>c.name===payment.counterpart)||{};
+let c=document.createElement('canvas'),g=c.getContext('2d');c.width=1000;c.height=1120;
+g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#d7e2ec';g.lineWidth=2;g.strokeRect(18,18,964,1084);
+g.fillStyle='#071a3d';g.fillRect(20,20,960,165);g.fillStyle='#16d9ff';g.font='bold 43px Segoe UI,Arial';g.fillText('AUGESETE & CIA',58,83);g.fillStyle='#eaf4ff';g.font='19px Segoe UI,Arial';g.fillText('Distribuidora de Queijos da Serra da Canastra',60,121);g.fillStyle='#8feaff';g.font='bold 17px Segoe UI,Arial';g.fillText('GESTÃO FINANCEIRA',60,158);
+g.fillStyle='#102d55';g.font='bold 29px Segoe UI,Arial';g.fillText(isReceivable?'RECIBO DE RECEBIMENTO':'RECIBO DE PAGAMENTO',58,235);g.fillStyle='#405a75';g.font='17px Segoe UI,Arial';
+let details=[['Data',payment.date||'—'],[isReceivable?'Recebido de':'Pago a',payment.counterpart||'—'],['Documento vinculado',payment.invoiceNumber||transaction.invoiceNumber||payment.transactionId],['Contato',$('receiptContact').value||contact.phone||contact.email||'—']];
+let yy=285;details.forEach(d=>{g.fillStyle='#344f6d';g.font='bold 17px Segoe UI,Arial';g.fillText(d[0]+':',60,yy);g.fillStyle='#173453';g.font='17px Segoe UI,Arial';let v=String(d[1]);g.fillText(v.length>70?v.slice(0,67)+'…':v,250,yy);yy+=38});
+let ty=455;g.fillStyle='#e7f0fc';g.fillRect(55,ty,890,54);g.fillStyle='#142d50';g.font='bold 16px Segoe UI,Arial';g.fillText('DESCRIÇÃO',75,ty+34);g.textAlign='right';g.fillText('INFORMAÇÃO',925,ty+34);g.textAlign='left';
+let rows=[['Valor deste movimento',money(payment.amount)],['Forma de pagamento',payment.method||'—'],['Observação',$('receiptObservation').value||payment.notes||'—'],['Total do documento',money(transaction.total)],['Saldo restante',money(Math.max(0,num(transaction.total)-num(transaction.paid)))]];
+let y=ty+92;rows.forEach((r,i)=>{g.fillStyle=i%2?'#fff':'#f2f7fb';g.fillRect(55,y-35,890,58);g.fillStyle='#193b5c';g.font='19px Segoe UI,Arial';g.fillText(r[0],78,y);g.textAlign='right';g.fillStyle='#193b5c';g.font='bold 19px Segoe UI,Arial';g.fillText(String(r[1]),920,y);g.textAlign='left';y+=64});
+let signY=ty+92+rows.length*64+45;g.strokeStyle='#8298ad';g.lineWidth=1.5;g.beginPath();g.moveTo(315,signY+55);g.lineTo(685,signY+55);g.stroke();
+try{g.drawImage(receiptSignatureCanvas(),315,signY-30,370,82)}catch(e){}
+g.fillStyle='#526a82';g.font='bold 15px Segoe UI,Arial';g.textAlign='center';g.fillText('Assinatura do recebedor',500,signY+81);g.textAlign='left';
+g.fillStyle='#74879a';g.font='13px Segoe UI,Arial';g.fillText('AUGESETE & CIA  ·  Documento emitido pelo AUGE FINANÇAS',58,1065);
+receiptCurrent={payment,transaction};receiptImageName='RECIBO_'+(payment.invoiceNumber||payment.id)+'.png';invoiceReceiptBlob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));let url=URL.createObjectURL(invoiceReceiptBlob);$('receiptPreview').innerHTML=`<img src="${url}" alt="Pré-visualização do recibo" style="display:block;width:min(100%,650px);height:auto;margin:auto;background:white;border-radius:8px">`;$('downloadReceipt').disabled=$('shareReceipt').disabled=false;
+}
+async function downloadReceiptImage(){if(!invoiceReceiptBlob)return;let url=URL.createObjectURL(invoiceReceiptBlob),a=document.createElement('a');a.href=url;a.download=receiptImageName;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+async function shareReceiptImage(){if(!invoiceReceiptBlob)return;let f=new File([invoiceReceiptBlob],receiptImageName,{type:'image/png'}),p=receiptCurrent?.payment,msg='Segue o recibo '+(p?.invoiceNumber||'')+' no valor de '+money(p?.amount)+'.';if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Recibo AUGESETE & CIA',text:msg});return}catch(e){}}await downloadReceiptImage();window.open('https://wa.me/?text='+encodeURIComponent(msg+' A imagem foi baixada; anexe o PNG à conversa.'),'_blank')}
+
+function annualYearOf(value){let s=String(value||'');if(/^\d{4}-\d{2}-\d{2}$/.test(s))return Number(s.slice(0,4));let d=new Date(s);return Number.isNaN(d.getTime())?0:d.getFullYear()}
+function annualMoney(value){return Number((num(value)).toFixed(2))}
+async function annualSetting(key,fallback=0){let a=await all('settings'),x=a.find(v=>v.key===key);return x?num(x.value):fallback}
+async function annualOpening(year){
+  let closings=await all('annualClosings'),previous=closings.find(x=>Number(x.year)===year-1);
+  if(previous)return {cash:previous.balances.cash,stockQty:previous.balances.stockQty,stockValue:previous.balances.stockValue,otherAssets:previous.balances.otherAssets,otherLiabilities:previous.balances.otherLiabilities,source:'Fechamento confirmado de '+(year-1),locked:true};
+  let earlier=closings.filter(x=>Number(x.year)<year);
+  if(earlier.length)return {cash:0,stockQty:0,stockValue:0,otherAssets:0,otherLiabilities:0,source:'É necessário fechar o exercício imediatamente anterior antes de continuar.',locked:true,blocked:true};
+  return {cash:await annualSetting('openingCash',0),stockQty:await annualSetting('openingStock',0),stockValue:await annualSetting('openingStockValue',0),otherAssets:await annualSetting('otherAssets',0),otherLiabilities:await annualSetting('otherLiabilities',0),source:'Saldos iniciais informados para o primeiro exercício.',locked:false};
+}
+async function annualSnapshot(year,opening){
+  const end=year+'-12-31';
+  const purchases=(await all('purchases')).filter(x=>annualYearOf(x.date)<=year&&annualYearOf(x.date)>0&&String(x.date)<=end);
+  const sales=(await all('sales')).filter(x=>annualYearOf(x.date)<=year&&annualYearOf(x.date)>0&&String(x.date)<=end);
+  const expenses=(await all('expenses')).filter(x=>annualYearOf(x.date)===year);
+  const extras=(await all('dreExtras')).filter(x=>Number(x.year)===year);
+  const payments=(await all('payments')).filter(x=>annualYearOf(x.date)===year);
+  const yearPurchases=purchases.filter(x=>annualYearOf(x.date)===year);
+  const yearSales=sales.filter(x=>annualYearOf(x.date)===year);
+  const yearPayments=payments.filter(x=>String(x.date||'').slice(0,4)===String(year));
+  const openingCash=num(opening.cash),openingQty=num(opening.stockQty),openingStockValue=num(opening.stockValue);
+  const otherAssets=num(opening.otherAssets),otherLiabilities=num(opening.otherLiabilities);
+
+  const boughtQty=yearPurchases.reduce((a,x)=>a+num(x.qty),0);
+  const soldQty=yearSales.reduce((a,x)=>a+num(x.qty),0);
+  const boughtValue=yearPurchases.reduce((a,x)=>a+num(x.total),0);
+  const availableQty=openingQty+boughtQty;
+  const availableValue=openingStockValue+boughtValue;
+  const averageCost=availableQty>0?availableValue/availableQty:0;
+  const closingQty=openingQty+boughtQty-soldQty;
+  const cogs=soldQty*averageCost;
+  const closingStockValue=closingQty*averageCost;
+
+  const revenue=yearSales.reduce((a,x)=>a+num(x.total),0)+extras.filter(x=>x.kind==='Receita').reduce((a,x)=>a+num(x.amount),0);
+  const operatingExpenses=expenses.reduce((a,x)=>a+num(x.amount),0)+extras.filter(x=>x.kind==='Despesa').reduce((a,x)=>a+num(x.amount),0);
+  const reserve=revenue*0.10;
+  const netResult=revenue-operatingExpenses-reserve;
+
+  const paymentIn=yearPayments.filter(x=>x.direction==='receivable').reduce((a,x)=>a+num(x.amount),0);
+  const paymentOut=yearPayments.filter(x=>x.direction==='payable').reduce((a,x)=>a+num(x.amount),0);
+  const cashExpenses=expenses.reduce((a,x)=>a+num(x.amount),0);
+  const cash=openingCash+paymentIn-paymentOut-cashExpenses;
+
+  const paymentByTxn=new Map();
+  for(const p of payments){const key=(p.direction||'')+':'+String(p.transactionId);paymentByTxn.set(key,(paymentByTxn.get(key)||0)+num(p.amount))}
+  const paymentsByTxnBeforeClose=new Map();
+  const allPayments=await all('payments');
+  for(const p of allPayments){if(String(p.date||'')<=end){const key=(p.direction||'')+':'+String(p.transactionId);paymentsByTxnBeforeClose.set(key,(paymentsByTxnBeforeClose.get(key)||0)+num(p.amount))}}
+  const outstanding=(items,direction)=>items.reduce((a,x)=>{
+    const key=direction+':'+String(x.id), recorded=paymentsByTxnBeforeClose.get(key);
+    const paid=recorded===undefined?num(x.paid):recorded;
+    return a+Math.max(0,num(x.total)-paid);
+  },0);
+  const receivables=outstanding(sales,'receivable'),payables=outstanding(purchases,'payable');
+  const totalAssets=cash+closingStockValue+receivables+otherAssets;
+  const totalLiabilities=payables+otherLiabilities;
+  return {
+    year,createdAt:new Date().toISOString(),opening:{cash:annualMoney(openingCash),stockQty:openingQty,stockValue:annualMoney(openingStockValue),otherAssets:annualMoney(otherAssets),otherLiabilities:annualMoney(otherLiabilities),source:opening.source},
+    totals:{purchases:annualMoney(boughtValue),sales:annualMoney(revenue),expenses:annualMoney(operatingExpenses),reserve:annualMoney(reserve),cogs:annualMoney(cogs),netResult:annualMoney(netResult),received:annualMoney(paymentIn),paid:annualMoney(paymentOut)},
+    balances:{cash:annualMoney(cash),stockQty:Number(closingQty.toFixed(3)),stockValue:annualMoney(closingStockValue),receivables:annualMoney(receivables),payables:annualMoney(payables),otherAssets:annualMoney(otherAssets),otherLiabilities:annualMoney(otherLiabilities),totalAssets:annualMoney(totalAssets),totalLiabilities:annualMoney(totalLiabilities),equity:annualMoney(totalAssets-totalLiabilities)},
+    method:'DRE preserva a fórmula original da planilha (receitas − despesas − reserva de 10%); o CMV estimado é demonstrado separadamente e não altera o lucro da DRE. Estoque: custo médio ponderado com estoque inicial e compras do exercício. Caixa: saldo inicial + recebimentos − pagamentos registrados − despesas operacionais lançadas. Ajustes manuais da DRE não entram automaticamente no caixa. Contas a receber/pagar consideram pagamentos registrados até 31/12.',
+    warnings:[...(closingQty<0?['Estoque final negativo: confira compras, vendas e estoque inicial.']:[]),...(cash<0?['Caixa final negativo: confira o saldo inicial e os movimentos de caixa.']:[])]
+  };
+}
+async function renderAnnualClose(){
+  if(!$('annualClosingPanel'))return;
+  const year=Number($('closeYear').value)||new Date().getFullYear();
+  const opening=await annualOpening(year);
+  const fields={openingCashInput:opening.cash,openingStockQtyInput:opening.stockQty,openingStockValueInput:opening.stockValue,otherAssetsInput:opening.otherAssets,otherLiabilitiesInput:opening.otherLiabilities};
+  for(const [id,value] of Object.entries(fields)){$(id).value=value;$(id).readOnly=opening.locked && ['openingCashInput','openingStockQtyInput','openingStockValueInput'].includes(id)}
+  $('annualCloseResult').textContent=opening.blocked?opening.source:'Abertura: '+opening.source;
+  const closings=(await all('annualClosings')).sort((a,b)=>b.year-a.year);
+  $('annualCloseHistory').innerHTML=closings.length?table(['Exercício','Resultado anual','Caixa final','Estoque final','A receber','A pagar','Patrimônio gerencial','Conferido em'],closings.map(x=>`<tr><td>${x.year}</td><td>${money(x.totals.netResult)}</td><td>${money(x.balances.cash)}</td><td>${money(x.balances.stockValue)} · ${num(x.balances.stockQty).toLocaleString('pt-BR')}</td><td>${money(x.balances.receivables)}</td><td>${money(x.balances.payables)}</td><td>${money(x.balances.equity)}</td><td>${esc(new Date(x.createdAt).toLocaleString('pt-BR'))}</td></tr>`)):'<div class="empty">Nenhum exercício fechado até o momento.</div>';
+}
+function annualOpeningFromForm(){return {cash:num($('openingCashInput').value),stockQty:num($('openingStockQtyInput').value),stockValue:num($('openingStockValueInput').value),otherAssets:num($('otherAssetsInput').value),otherLiabilities:num($('otherLiabilitiesInput').value)}}
+async function previewAnnualClose(){
+  const year=Number($('closeYear').value);
+  if(!Number.isInteger(year)||year<2000||year>2100){alert('Informe um exercício válido.');return null}
+  const opening=await annualOpening(year);
+  if(opening.blocked){alert(opening.source);return null}
+  const input=annualOpeningFromForm();
+  if(opening.locked && ['cash','stockQty','stockValue'].some(k=>Math.abs(input[k]-num(opening[k]))>0.001)){alert('Os saldos de abertura vêm do fechamento do exercício anterior e não podem ser alterados aqui.');return null}
+  const result=await annualSnapshot(year,input);
+  const old=(await all('annualClosings')).find(x=>Number(x.year)===year);
+  const later=(await all('annualClosings')).some(x=>Number(x.year)>year);
+  $('annualCloseResult').innerHTML=`<b>BALANÇO GERENCIAL EM 31/12/${year}</b><br>Origem da abertura: ${esc(opening.source)}<br><br>Receitas do exercício: <b>${money(result.totals.sales)}</b><br>CMV estimado: <b>${money(result.totals.cogs)}</b><br>Despesas operacionais: <b>${money(result.totals.expenses)}</b><br>Fundo de reserva (10%): <b>${money(result.totals.reserve)}</b><br>Resultado anual estimado: <b class="${result.totals.netResult>=0?'positive':'negative'}">${money(result.totals.netResult)}</b><hr>Caixa / bancos final: <b>${money(result.balances.cash)}</b><br>Estoque final: <b>${result.balances.stockQty.toLocaleString('pt-BR')} un. · ${money(result.balances.stockValue)}</b><br>Contas a receber em 31/12: <b>${money(result.balances.receivables)}</b><br>Contas a pagar em 31/12: <b>${money(result.balances.payables)}</b><br>Outros ativos: <b>${money(result.balances.otherAssets)}</b><br>Outros passivos: <b>${money(result.balances.otherLiabilities)}</b><br>Total de ativos: <b>${money(result.balances.totalAssets)}</b><br>Total de passivos: <b>${money(result.balances.totalLiabilities)}</b><br>Patrimônio líquido gerencial: <b>${money(result.balances.equity)}</b><br><small>${esc(result.method)}</small>${result.warnings.length?'<br><b class="negative">'+result.warnings.map(esc).join('<br>')+'</b>':''}`;
+  if(old && later){$('confirmAnnualClose').disabled=true;$('annualCloseResult').innerHTML+='<br><b class="negative">Há exercícios posteriores fechados. Para manter a continuidade, não é permitido alterar este fechamento antes de reabrir/recalcular os seguintes.</b>'}
+  else $('confirmAnnualClose').disabled=false;
+  return {result,opening,old,later};
+}
+async function confirmAnnualClose(){
+  const check=await previewAnnualClose();if(!check||check.later)return;
+  const msg=(check.old?'Este exercício já foi fechado. Deseja substituir o fechamento?':'Confirmar o fechamento deste exercício?')+'\n\nO histórico e os lançamentos serão preservados. Os saldos finais serão utilizados automaticamente como abertura do exercício seguinte.';
+  if(!confirm(msg))return;
+  if(check.old)await del('annualClosings',check.old.id);
+  await addRecord('annualClosings',check.result);
+  $('annualCloseResult').innerHTML+='<br><b class="positive">Fechamento salvo. Ao selecionar '+(check.result.year+1)+', os saldos finais serão carregados como saldos iniciais.</b>';
+  await renderAnnualClose();
+}
+
+async function renderAll(){
+  const failures=[];
+  const tasks=[
+    ['painel financeiro',renderDashboard],
+    ['gráfico financeiro',renderFinanceChart],
+    ['fornecedores e clientes',renderContacts],
+    ['produtos',renderProducts],
+    ['compras',()=>renderTxn('purchases','purchase',false)],
+    ['vendas',()=>renderTxn('sales','sale',true)],
+    ['despesas e balanço',renderExpenses],
+    ['DRE',renderDre],
+    ['contas a pagar',()=>renderAccounts(false)],
+    ['contas a receber',()=>renderAccounts(true)],
+    ['faturas',populateInvoiceMovements],
+    ['pagamentos e recibos',populatePaymentReceiptMovements],
+    ['fechamento anual',renderAnnualClose]
+  ];
+  for(const [label,fn] of tasks){
+    try{await fn()}
+    catch(err){console.error('Falha em '+label,err);failures.push(label+': '+(err&&err.message?err.message:String(err)))}
+  }
+  $('dbStatus').textContent='Banco Firestore independente ativo · '+dbName+' · '+new Date().toLocaleString('pt-BR')+(failures.length?' · Módulos com aviso: '+failures.join(' | '):'');
+}
+function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+async function backup(){let data={app:'AUGE FINANÇAS',createdAt:new Date().toISOString(),stores:{}};for(let s of ['suppliers','clients','products','purchases','sales','expenses','dreExtras','settings','payments','annualClosings'])data.stores[s]=await all(s);download('AUGE_FINANCAS_BACKUP_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,2),'application/json')}
+async function restore(file){let data=JSON.parse(await file.text());if(!data.stores)throw Error('Arquivo de backup inválido');let merge=confirm('Deseja MESCLAR os dados deste backup com os dados atuais?\n\nOK = mesclar sem apagar os dados existentes.\nCancelar = substituir os dados atuais pelo backup.');let names=['suppliers','clients','products','purchases','sales','expenses','dreExtras','settings','payments','annualClosings'];if(!merge){for(let st of names){await clearStoreCloud(st);for(let x of (data.stores[st]||[]))await put(st,x)}}else{let maps={purchases:{},sales:{}};for(let st of names.filter(x=>x!=='payments')){let existing=await all(st);let sig=o=>JSON.stringify(Object.fromEntries(Object.entries(o).filter(([k])=>k!=='id').sort(([a],[b])=>a.localeCompare(b))));for(let x of (data.stores[st]||[])){let found=existing.find(e=>sig(e)===sig(x));let newId=found?found.id:await addRecord(st,x);if((st==='purchases'||st==='sales')&&x.id!=null)maps[st][x.id]=newId;if(!found)existing.push({...x,id:newId})}}for(let x of (data.stores.payments||[])){let y={...x};let st=x.direction==='receivable'?'sales':'purchases';if(maps[st]&&maps[st][x.transactionId]!=null)y.transactionId=maps[st][x.transactionId];let existing=await all('payments');let sig=o=>JSON.stringify(Object.fromEntries(Object.entries(o).filter(([k])=>k!=='id').sort(([a],[b])=>a.localeCompare(b))));if(!existing.some(e=>sig(e)===sig(y)))await addRecord('payments',y)}}renderAll();alert(merge?'Backup mesclado com os dados locais.':'Backup restaurado; os dados anteriores foram substituídos.')}
+async function exportCSV(){let stores=['suppliers','clients','products','purchases','sales','expenses','payments','annualClosings'];let lines=['TABELA;DADOS'];for(let s of stores){lines.push('\\n'+s.toUpperCase());let arr=await all(s);if(arr.length){let keys=[...new Set(arr.flatMap(Object.keys))];lines.push(keys.join(';'));arr.forEach(x=>lines.push(keys.map(k=>String(x[k]??'').replace(/;/g,',')).join(';')))}}download('AUGE_FINANCAS_DADOS.csv','\\ufeff'+lines.join('\\n'),'text/csv;charset=utf-8')}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.page).classList.add('active')});
+['dashMonth','expenseMonth'].forEach(id=>monthSelect($(id)));$('dashYear').value=$('expenseYear').value=$('dreYear').value=new Date().getFullYear();
+['dashMonth','dashYear','expenseMonth','expenseYear'].forEach(id=>$(id).addEventListener('change',renderAll));$('refreshDre').onclick=renderDre;
+$('backupBtn').onclick=$('settingsBackup').onclick=backup;$('restoreBtn').onclick=$('settingsRestore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{try{if(confirm('A restauração substituirá os dados atuais deste dispositivo. Continuar?'))await restore(e.target.files[0])}catch(err){alert('Não foi possível restaurar: '+err.message)}e.target.value=''};
+$('exportBtn').onclick=exportCSV;$('clearData').onclick=async()=>{if(confirm('ATENÇÃO: apagar permanentemente todos os dados desta conta na nuvem e neste dispositivo? Faça backup antes.')){for(let s of STORE_NAMES)await clearStoreCloud(s);renderAll()}};
+$('invoiceType').addEventListener('change',populateInvoiceMovements);$('invoiceMovement').addEventListener('change',()=>{invoiceCurrent=null;invoiceImageBlob=null;clearSignature();$('invoicePreview').textContent='Clique em Gerar visualização para conferir a fatura.';$('downloadInvoice').disabled=$('shareInvoice').disabled=true});$('clearInvoiceSignature').onclick=()=>{clearSignature();invoiceImageBlob=null;$('downloadInvoice').disabled=$('shareInvoice').disabled=true};$('previewInvoice').onclick=makeInvoicePreview;$('downloadInvoice').onclick=downloadInvoiceImage;$('shareInvoice').onclick=shareInvoiceImage;initSignature();
+$('receiptDirection').addEventListener('change',populatePaymentReceiptMovements);$('receiptMovement').addEventListener('change',()=>{invoiceReceiptBlob=null;clearReceiptSignature();$('receiptPreview').textContent='Clique em Gerar visualização para conferir o recibo.';$('downloadReceipt').disabled=$('shareReceipt').disabled=true});$('clearReceiptSignature').onclick=()=>{clearReceiptSignature();invoiceReceiptBlob=null;$('downloadReceipt').disabled=$('shareReceipt').disabled=true};$('previewReceipt').onclick=makeReceiptPreview;$('downloadReceipt').onclick=downloadReceiptImage;$('shareReceipt').onclick=shareReceiptImage;initReceiptSignature();
+if($('closeYear')){$('closeYear').value=new Date().getFullYear();$('closeYear').addEventListener('change',renderAnnualClose);$('previewAnnualClose').onclick=previewAnnualClose;$('confirmAnnualClose').onclick=confirmAnnualClose}
+if($('chartPeriod'))$('chartPeriod').addEventListener('change',renderFinanceChart);if($('chartMetric'))$('chartMetric').addEventListener('change',renderFinanceChart);
+
+// Firebase independente: autenticação própria e dados isolados por UID.
+const firebaseConfig = {
+ apiKey: "AIzaSyBYClLmMxmRye0wIhoBXOTF9Z9SfNNZfXY",
+ authDomain: "auge-financas-independente.firebaseapp.com",
+ projectId: "auge-financas-independente",
+ storageBucket: "auge-financas-independente.firebasestorage.app",
+ messagingSenderId: "1083115274682",
+ appId: "1:1083115274682:web:ca007d633261295d8a5d83"
+};
+const STORE_NAMES=['suppliers','clients','products','purchases','sales','expenses','dreExtras','settings','payments','annualClosings'];
+let fbApp,fbAuth,fbDb,currentUser=null,cloudUnsubs=[],backupTimer=null,cloudReady=false;
+function authMsg(t){$('authMessage').textContent=t||''}
+function userCollection(store){if(!currentUser)throw new Error('Entre na sua conta para acessar os dados.');return fbDb.collection('users').doc(currentUser.uid).collection(store)}
+function makeId(){return Date.now()*1000+Math.floor(Math.random()*1000)}
+function all(store){
+ if(!cloudReady)return localAll(store);
+ return userCollection(store).get().then(async snap=>{
+  const rows=snap.docs.map(d=>({...d.data(),id:Number(d.id)}));
+  // Atualiza o cache local para permitir abertura com conectividade intermitente.
+  await localClear(store);for(const row of rows)await localPut(store,row);
+  return rows;
+ }).catch(async err=>{console.warn('Leitura da nuvem indisponível; usando cache local.',err);return localAll(store)});
+}
+async function put(store,obj){
+ const row={...obj};if(row.id==null||row.id==='')row.id=makeId();else row.id=Number(row.id);
+ await localPut(store,row);
+ if(cloudReady){const clean={...row,_updatedAt:firebase.firestore.FieldValue.serverTimestamp()};await userCollection(store).doc(String(row.id)).set(clean,{merge:true});scheduleCloudBackup();}
+ return row.id;
+}
+async function addRecord(store,obj){const row={...obj,id:makeId()};await localPut(store,row);if(cloudReady){await userCollection(store).doc(String(row.id)).set({...row,_updatedAt:firebase.firestore.FieldValue.serverTimestamp()});scheduleCloudBackup();}return row.id}
+async function del(store,id){await localDelete(store,id);if(cloudReady){await userCollection(store).doc(String(Number(id))).delete();scheduleCloudBackup()}}
+async function clearStoreCloud(store){
+ const col=userCollection(store);let snap=await col.get();let batch=fbDb.batch();let count=0;
+ for(const d of snap.docs){batch.delete(d.ref);count++;if(count===450){await batch.commit();batch=fbDb.batch();count=0}}
+ if(count)await batch.commit();await localClear(store);
+}
+function stopCloudListeners(){cloudUnsubs.forEach(fn=>{try{fn()}catch(e){}});cloudUnsubs=[]}
+function startCloudListeners(){
+ stopCloudListeners();
+ STORE_NAMES.forEach(store=>{
+  const unsub=userCollection(store).onSnapshot(async snap=>{
+   try{
+    await localClear(store);
+    for(const d of snap.docs)await localPut(store,{...d.data(),id:Number(d.id)});
+    if(cloudReady)renderAll();
+   }catch(e){console.error('Falha ao atualizar cache '+store,e)}
+  },e=>console.warn('Sincronização em tempo real '+store,e));
+  cloudUnsubs.push(unsub);
+ });
+}
+function splitText(text,max=180000){const parts=[];for(let i=0;i<text.length;i+=max)parts.push(text.slice(i,i+max));return parts.length?parts:['{}']}
+async function createCloudBackup(downloadLocal=true){
+ if(!currentUser||!cloudReady)throw new Error('Entre na conta antes de criar backup na nuvem.');
+ const payload={app:'AUGE FINANÇAS',project:'auge-financas-independente',uid:currentUser.uid,createdAt:new Date().toISOString(),stores:{}};
+ for(const s of STORE_NAMES)payload.stores[s]=await all(s);
+ const json=JSON.stringify(payload),parts=splitText(json),backupId=new Date().toISOString().replace(/[:.]/g,'-');
+ const root=fbDb.collection('users').doc(currentUser.uid).collection('cloudBackups').doc(backupId);
+ await root.set({createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdAtISO:payload.createdAt,parts:parts.length,bytes:new Blob([json]).size,app:'AUGE FINANÇAS'});
+ for(let i=0;i<parts.length;i++)await root.collection('parts').doc(String(i).padStart(4,'0')).set({content:parts[i]});
+ if(downloadLocal)download('AUGE_FINANCAS_BACKUP_'+new Date().toISOString().slice(0,10)+'.json',json,'application/json');
+ return backupId;
+}
+function scheduleCloudBackup(){
+ if(backupTimer)clearTimeout(backupTimer);
+ backupTimer=setTimeout(async()=>{try{await createCloudBackup(false);console.info('Backup automático na nuvem concluído')}catch(e){console.warn('Backup automático não concluído:',e)}},90000);
+}
+async function restoreLatestCloudBackup(){
+ if(!currentUser)throw new Error('Entre na conta.');
+ const snap=await fbDb.collection('users').doc(currentUser.uid).collection('cloudBackups').orderBy('createdAt','desc').limit(1).get();
+ if(snap.empty)throw new Error('Ainda não existe backup na nuvem para esta conta.');
+ const root=snap.docs[0],meta=root.data(),partsSnap=await root.ref.collection('parts').orderBy(firebase.firestore.FieldPath.documentId()).get();
+ let json=partsSnap.docs.map(d=>d.data().content||'').join(''),data=JSON.parse(json);
+ if(!data.stores)throw new Error('O backup encontrado está inválido.');
+ if(!confirm('Restaurar o backup da nuvem de '+(meta.createdAtISO||'data não informada')+'? Os dados atuais desta conta serão substituídos.'))return;
+ for(const s of STORE_NAMES){await clearStoreCloud(s);for(const row of (data.stores[s]||[]))await put(s,row)}
+ await renderAll();alert('Backup da nuvem restaurado com sucesso.');
+}
+async function initializeFirebaseApp(){
+ fbApp=firebase.initializeApp(firebaseConfig);fbAuth=firebase.auth();fbDb=firebase.firestore();
+ try{await fbDb.enablePersistence({synchronizeTabs:true})}catch(e){console.info('Cache offline do Firestore não habilitado:',e.code||e.message)}
+ $('authLogin').onclick=async()=>{try{authMsg('Entrando...');await fbAuth.signInWithEmailAndPassword($('authEmail').value.trim(),$('authPassword').value);authMsg('')}catch(e){authMsg(firebaseError(e))}};
+ $('authRegister').onclick=async()=>{try{authMsg('Criando conta...');await fbAuth.createUserWithEmailAndPassword($('authEmail').value.trim(),$('authPassword').value);authMsg('Conta criada.')}catch(e){authMsg(firebaseError(e))}};
+ $('authReset').onclick=async()=>{try{const email=$('authEmail').value.trim();if(!email)throw new Error('Informe seu e-mail para receber a recuperação.');await fbAuth.sendPasswordResetEmail(email);authMsg('E-mail de recuperação enviado.')}catch(e){authMsg(firebaseError(e))}};
+ $('logoutBtn').onclick=()=>fbAuth.signOut();
+ $('cloudRestoreBtn').onclick=async()=>{try{await restoreLatestCloudBackup()}catch(e){alert('Não foi possível restaurar: '+firebaseError(e))}};
+ $('backupBtn').onclick=$('settingsBackup').onclick=async()=>{try{await createCloudBackup(true);alert('Backup salvo na nuvem e baixado neste dispositivo.')}catch(e){alert('Backup não concluído: '+firebaseError(e))}};
+ fbAuth.onAuthStateChanged(async user=>{
+  currentUser=user;cloudReady=!!user;
+  if(!user){stopCloudListeners();$('authGate').style.display='flex';$('accountBar').textContent='';return}
+  $('authGate').style.display='none';$('accountBar').textContent=user.email||'Conta conectada';
+  try{await openDB();startCloudListeners();await renderAll();$('dbStatus').textContent='Sincronização em nuvem ativa · conta '+(user.email||user.uid)}
+  catch(e){console.error(e);alert('Falha ao iniciar a conta: '+firebaseError(e))}
+ });
+}
+function firebaseError(e){
+ const map={'auth/invalid-email':'O e-mail informado é inválido.','auth/user-not-found':'Conta não encontrada. Crie uma conta ou confira o e-mail.','auth/wrong-password':'Senha incorreta.','auth/invalid-credential':'E-mail ou senha incorretos.','auth/email-already-in-use':'Este e-mail já possui cadastro.','auth/weak-password':'A senha precisa ter pelo menos 6 caracteres.','auth/network-request-failed':'Falha de conexão. Verifique a internet.','permission-denied':'Acesso negado pelas regras do Firestore.'};
+ return map[e.code]||e.message||'Ocorreu um erro.';
+}
+$('togglePassword').addEventListener('click',()=>{
+ const field=$('authPassword');
+ const showing=field.type==='password';
+ field.type=showing?'text':'password';
+ $('togglePassword').textContent=showing?'◎':'◉';
+ $('togglePassword').setAttribute('aria-label',showing?'Ocultar senha':'Mostrar senha');
+ $('togglePassword').setAttribute('title',showing?'Ocultar senha':'Mostrar senha');
+ $('togglePassword').setAttribute('aria-pressed',String(showing));
+ field.focus();
+});
+$('authPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('authLogin').click()});
+
+(async()=>{try{await openDB();await initializeFirebaseApp()}catch(err){console.error('Falha ao iniciar AUGE FINANÇAS',err);authMsg('Não foi possível iniciar o Firebase: '+(err.message||err));$('authGate').style.display='flex'}})();
+</script></body></html>
