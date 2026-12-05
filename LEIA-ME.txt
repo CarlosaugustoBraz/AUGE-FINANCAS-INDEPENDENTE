@@ -26,3 +26,4 @@ Publicação:
 
 Importante:
 Este pacote foi preparado, mas não foi publicado no GitHub/Vercel nem testado contra o projeto Firebase real nesta sessão. É necessário validar cadastro, gravação, sincronização entre dispositivos e restauração antes de inserir dados financeiros reais.
+Preparado para publicação independente no Vercel.
